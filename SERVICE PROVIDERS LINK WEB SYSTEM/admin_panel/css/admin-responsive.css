@@ -1,0 +1,185 @@
+/* Admin Panel Responsive CSS - Mobile First */
+
+/* Mobile First: Default for <576px */
+.admin-wrapper {
+    min-height: 100vh;
+    transition: all 0.3s ease;
+}
+
+.admin-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1030;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 1rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.admin-toggle {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+}
+
+.admin-main, .main-content {
+    margin-left: 0 !important;
+    margin-top: 0 !important;
+    padding: 1rem;
+    min-height: 100vh;
+    overflow-x: auto;
+    transition: margin-left 0.3s ease;
+    position: relative;
+    z-index: 1;
+    touch-action: pan-x pan-y;
+}
+
+.admin-sidebar, .vertical-navbar {
+    position: fixed;
+    top: 0;
+    left: -280px;
+    width: 280px;
+    height: 100vh;
+    background: #2c3e50;
+    color: white;
+    transition: left 0.3s ease;
+    z-index: 1030;
+    overflow-y: auto;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+}
+
+
+.admin-sidebar.active {
+    left: 0;
+}
+
+.admin-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1010;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.admin-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.admin-nav-link {
+    display: block;
+    padding: 1rem 1.5rem;
+    color: #ecf0f1 !important;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.admin-nav-link:hover, .admin-nav-link.active {
+    background: rgba(255,255,255,0.1);
+    color: white !important;
+    transform: translateX(5px);
+}
+
+/* Tables Responsive */
+.table-responsive {
+    border-radius: 0.5rem;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.table th, .table td {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.875rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Cards Grid */
+.admin-cards-grid .card {
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-cards-grid .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* Buttons Stack Vertically */
+.btn-group-vertical {
+    flex-direction: column !important;
+}
+
+.btn-group-vertical .btn {
+    margin-bottom: 0.5rem;
+    width: 100%;
+}
+
+/* Tablet 768px+ */
+@media (min-width: 992px) {
+    .admin-main, .main-content {
+        margin-left: 280px !important;
+        padding: 2rem;
+    }
+    
+    .admin-sidebar, .vertical-navbar {
+        left: 0 !important;
+    }
+    
+    .admin-toggle, .admin-overlay {
+        display: none !important;
+    }
+}
+
+
+/* Desktop 992px+ */
+@media (min-width: 992px) {
+    .admin-main {
+        padding: 3rem;
+    }
+    
+    .admin-cards-grid {
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    }
+}
+
+/* Large Desktop 1200px+ */
+@media (min-width: 1200px) {
+    .admin-cards-grid {
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    }
+}
+
+/* Print Styles */
+@media print {
+    .admin-sidebar, .admin-toggle, .admin-overlay {
+        display: none !important;
+    }
+    
+    .admin-main {
+        margin-left: 0 !important;
+    }
+    
+    .card {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+        page-break-inside: avoid;
+    }
+}
+
